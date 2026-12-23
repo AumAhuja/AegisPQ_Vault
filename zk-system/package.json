@@ -1,0 +1,28 @@
+{
+  "name": "@pqc/zk-system",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "setup": "node scripts/compile-and-setup.mjs",
+    "vectors": "node scripts/generate-vectors.mjs"
+  },
+  "dependencies": {
+    "@pqc/crypto-engine": "*",
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.7.5"
+  },
+  "devDependencies": {
+    "circom2": "^0.2.19",
+    "circomlib": "^2.0.5",
+    "typescript": "^5.7.3"
+  }
+}

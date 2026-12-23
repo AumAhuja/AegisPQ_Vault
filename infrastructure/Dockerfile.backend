@@ -1,0 +1,25 @@
+FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package.json tsconfig.base.json ./
+COPY crypto-engine/package.json crypto-engine/tsconfig.json ./crypto-engine/
+COPY zk-system/package.json zk-system/tsconfig.json ./zk-system/
+COPY backend/package.json backend/tsconfig.json ./backend/
+RUN npm install --workspaces --include-workspace-root=false
+COPY crypto-engine ./crypto-engine
+COPY zk-system ./zk-system
+COPY backend ./backend
+RUN npm --workspace=@pqc/crypto-engine run build && \
+    npm --workspace=@pqc/zk-system run build && \
+    npm --workspace=@pqc/backend run build
+
+FROM node:22-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/crypto-engine ./crypto-engine
+COPY --from=builder /app/zk-system ./zk-system
+COPY --from=builder /app/backend ./backend
+COPY --from=builder /app/database ./database
+EXPOSE 4000
+CMD ["node", "backend/dist/index.js"]

@@ -1,0 +1,33 @@
+{
+  "name": "@pqc/backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.758.0",
+    "@fastify/cors": "^10.0.2",
+    "@fastify/swagger": "^9.4.2",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@noble/hashes": "^1.7.1",
+    "@pqc/crypto-engine": "*",
+    "@pqc/zk-system": "*",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "libsodium-wrappers": "^0.7.15",
+    "pg": "^8.13.3",
+    "snarkjs": "^0.7.5",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/libsodium-wrappers": "^0.7.14",
+    "@types/pg": "^8.11.11",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

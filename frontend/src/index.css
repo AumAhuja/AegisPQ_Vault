@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #090614;
+    color: #f1f5f9;
+    min-height: 100vh;
+  }
+}
+
+.glass-panel {
+  background: rgba(19, 13, 36, 0.72);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(196, 155, 255, 0.14);
+  box-shadow: 0 12px 40px -12px rgba(5, 2, 15, 0.65);
+}
+
+.aegis-gradient-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(95deg, #f3b591 0%, #c874ec 52%, #8b46f2 100%);
+  box-shadow:
+    0 8px 28px -4px rgba(168, 100, 247, 0.5),
+    0 0 18px -4px rgba(243, 181, 145, 0.35);
+}
+
+.aegis-gradient-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+
+.aegis-gradient-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.aegis-gradient-btn:hover {
+  background: linear-gradient(95deg, #f7c3a3 0%, #d387f2 52%, #9a5cf7 100%);
+  box-shadow:
+    0 12px 34px -4px rgba(200, 116, 236, 0.58),
+    0 0 24px -2px rgba(243, 181, 145, 0.45);
+}
+
+.aegis-text-gradient {
+  background: linear-gradient(92deg, #a864f7 0%, #d685de 48%, #f4b28d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quantum-grid-bg {
+  background-color: #090614;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 72% 35%, rgba(168, 100, 247, 0.16), transparent),
+    radial-gradient(ellipse 50% 40% at 25% 15%, rgba(243, 181, 145, 0.08), transparent),
+    linear-gradient(to right, rgba(196, 155, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 155, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+
+@keyframes auroraSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, 18px, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-aurora-slow {
+  animation: auroraSlow 12s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: auroraReverse 14s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 16s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 22s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090614;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #281d45;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d2d68;
+}
+
+/* GIF theme */
+body,.quantum-grid-bg{background-color:#07040f}
+body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:34vh;pointer-events:none;z-index:1;opacity:.55;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20300%27%20preserveAspectRatio%3D%27none%27%20fill%3D%27none%27%3E%3Cpath%20d%3D%27M0%20190%20C250%2090%20450%20310%20720%20210%20S1050%20100%201200%20150%27%20stroke%3D%27%238b46f2%27%20stroke-opacity%3D%270.6%27/%3E%3Cpath%20d%3D%27M0%20199%20C250%20104%20450%20304%20720%20215%20S1050%20111%201200%20159%27%20stroke%3D%27%23a864f7%27%20stroke-opacity%3D%270.5%27/%3E%3Cpath%20d%3D%27M0%20208%20C250%20118%20450%20298%20720%20220%20S1050%20122%201200%20168%27%20stroke%3D%27%23c874ec%27%20stroke-opacity%3D%270.45%27/%3E%3Cpath%20d%3D%27M0%20217%20C250%20132%20450%20292%20720%20225%20S1050%20133%201200%20177%27%20stroke%3D%27%23f3b591%27%20stroke-opacity%3D%270.55%27/%3E%3Cpath%20d%3D%27M0%20226%20C250%20146%20450%20286%20720%20230%20S1050%20144%201200%20186%27%20stroke%3D%27%23f3b591%27%20stroke-opacity%3D%270.3%27/%3E%3Cpath%20d%3D%27M0%20235%20C250%20160%20450%20280%20720%20235%20S1050%20155%201200%20195%27%20stroke%3D%27%238b46f2%27%20stroke-opacity%3D%270.3%27/%3E%3C/svg%3E") center/100% 100%}
+.quantum-grid-bg{background-image:radial-gradient(ellipse 70% 50% at 75% 30%,rgba(139,70,242,.18),transparent),radial-gradient(ellipse 60% 35% at 10% 100%,rgba(243,181,145,.16),transparent)}
+.glass-panel{background:linear-gradient(160deg,rgba(40,24,70,.62),rgba(14,9,28,.78));border-color:rgba(168,100,247,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 40px -16px rgba(139,70,242,.35)}
+.aegis-nav-active{background:linear-gradient(90deg,rgba(139,70,242,.55),rgba(139,70,242,.18));border-color:rgba(196,155,255,.45);color:#fff}

@@ -1,0 +1,27 @@
+{
+  "name": "post-quantum-cloud-storage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Post-Quantum Zero-Knowledge Secure Cloud Storage Platform (XChaCha20-Poly1305, ML-KEM-768, BLAKE3, Groth16 ZKP)",
+  "workspaces": [
+    "crypto-engine",
+    "zk-system",
+    "backend",
+    "frontend",
+    "tests"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=@pqc/backend run dev",
+    "dev:frontend": "npm --workspace=@pqc/frontend run dev",
+    "build": "npm --workspace=@pqc/crypto-engine run build && npm --workspace=@pqc/zk-system run build && npm --workspace=@pqc/backend run build && npm --workspace=@pqc/frontend run build",
+    "zk:setup": "npm --workspace=@pqc/zk-system run setup",
+    "test:unit": "npm --workspace=@pqc/tests run test:unit",
+    "test:integration": "npm --workspace=@pqc/tests run test:integration",
+    "test:security": "npm --workspace=@pqc/tests run test:security",
+    "test:e2e": "npm --workspace=@pqc/tests run test:e2e",
+    "test": "npm --workspace=@pqc/tests run test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

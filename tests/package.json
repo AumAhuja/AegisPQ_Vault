@@ -1,0 +1,22 @@
+{
+  "name": "@pqc/tests",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test:unit": "vitest run unit",
+    "test:integration": "vitest run integration",
+    "test:security": "vitest run security",
+    "test:e2e": "playwright test",
+    "test": "vitest run unit integration security"
+  },
+  "dependencies": {
+    "@pqc/backend": "*",
+    "@pqc/crypto-engine": "*",
+    "@pqc/zk-system": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}
